@@ -1,0 +1,62 @@
+:root{
+	--bg1: #0f1724;
+	--bg2: #0b1220;
+	--card: rgba(255,255,255,0.05);
+	--muted: rgba(255,255,255,0.6);
+	--accent: #5eead4;
+	--accent-2: #60a5fa;
+	--glass: rgba(255,255,255,0.04);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+body{
+	/* Wallpaper image with subtle dark gradient overlay for contrast */
+	background: linear-gradient(rgba(15,23,36,0.6), rgba(11,18,32,0.6)), url('asadal_stock_61.jpg');
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+	background-blend-mode: overlay;
+	color: #e6eef8;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+}
+
+.topbar{
+	display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);backdrop-filter:blur(6px);
+}
+.brand{display:flex;gap:12px;align-items:center}
+.brand .logo{font-size:28px}
+.brand h1{margin:0;font-size:18px}
+.sub{margin:0;font-size:12px;color:var(--muted)}
+
+.status{font-size:13px;padding:6px 10px;border-radius:10px;background:var(--glass)}
+.status.connected{color:var(--accent)}
+.status.disconnected{color:#fca5a5}
+
+.container{max-width:1100px;margin:32px auto;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+.card-head{display:flex;gap:12px;align-items:center}
+.icon{font-size:26px}
+.card h2{margin:0;font-size:16px}
+.muted{color:var(--muted);font-size:13px;margin:0}
+
+.card-body{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.big{font-size:28px;font-weight:600}
+.lamp-state{font-weight:700;color:var(--accent-2)}
+
+/* Toggle switch */
+.switch{position:relative;display:inline-block;width:58px;height:34px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,#243b55,#141e30);border-radius:34px;border:1px solid rgba(255,255,255,0.04);transition:.25s}
+.slider:before{content:"";position:absolute;height:26px;width:26px;left:4px;top:4px;background:white;border-radius:50%;transition:.25s;box-shadow:0 4px 8px rgba(2,6,23,0.6)}
+.switch input:checked + .slider{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.switch input:checked + .slider:before{transform:translateX(24px)}
+
+.footer{text-align:center;color:var(--muted);padding:24px 0;font-size:13px}
+
+@media (max-width:420px){.topbar{padding:12px}.card{padding:12px}.switch{width:48px;height:30px}.switch input:checked + .slider:before{transform:translateX(18px)}}
+
+/* small helpers */
+.muted{opacity:.9}

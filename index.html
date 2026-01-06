@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Home Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">🏠</div>
+            <div>
+                <h1>Smart Home</h1>
+                <p class="sub">Kontrol perangkat rumah Anda</p>
+            </div>
+        </div>
+        <div class="status" id="connectionStatus">Menghubungkan...</div>
+    </header>
+
+    <main class="container">
+        <section class="cards">
+            <article class="card">
+                <div class="card-head">
+                    <div class="icon">💡</div>
+                    <div>
+                        <h2>Lampu</h2>
+                        <p class="muted">ESP32 / Relay</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="lamp-state" id="lampState">—</div>
+                    <label class="switch">
+                        <input type="checkbox" id="lampToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </article>
+
+            <!-- Thermostat and Keamanan sections removed per request -->
+        </section>
+    </main>
+
+    <footer class="footer">© 2026 Smart Home UI — dibuat sederhana</footer>
+
+    <script>
+        // Firebase konfigurasi — sesuaikan dengan project Anda
+        const firebaseConfig = {
+            databaseURL: "https://otak-1358f-default-rtdb.asia-southeast1.firebasedatabase.app/",
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        const lampToggle = document.getElementById('lampToggle');
+        const lampState = document.getElementById('lampState');
+        const conn = document.getElementById('connectionStatus');
+
+        // Update lampu value di database
+        function updateLampu(status) {
+            database.ref('/').update({ lampu: status });
+        }
+
+        // Toggle handler
+        lampToggle.addEventListener('change', e => {
+            const val = e.target.checked ? 1 : 0;
+            updateLampu(val);
+        });
+
+        // Listen perubahan dari database untuk menge-sync UI
+        const lampRef = database.ref('lampu');
+        lampRef.on('value', snapshot => {
+            const v = snapshot.val();
+            if (v === null) return;
+            lampToggle.checked = v == 1;
+            lampState.textContent = v == 1 ? 'NYALA' : 'MATI';
+        }, err => {
+            console.error('DB error', err);
+        });
+
+        // Simple connection check
+        database.ref('.info/connected').on('value', snap => {
+            const connected = snap.val();
+            conn.textContent = connected ? 'Terhubung' : 'Terputus';
+            conn.className = connected ? 'status connected' : 'status disconnected';
+        });
+    </script>
+</body>
+</html>
